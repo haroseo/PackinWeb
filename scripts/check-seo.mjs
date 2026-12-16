@@ -25,7 +25,9 @@ features.push(...expandedGuides.map(guide => ({
   sources: [{ title: "reference", url: guide.source }],
 })));
 const categoryIds = new Set(features.map(feature => feature.category));
-assert.equal(urls.length, features.length + categoryIds.size + 5);
+const glossaryUrls = urls.filter(url => new URL(url).pathname.includes("/design-library/terms/"));
+assert.ok(glossaryUrls.length >= 600, `expected 600+ glossary detail pages, received ${glossaryUrls.length}`);
+assert.equal(urls.length, features.length + categoryIds.size + 5 + glossaryUrls.length);
 assert.equal(new Set(urls).size, urls.length);
 for (const url of urls) {
   const pathname = new URL(url).pathname;
@@ -85,13 +87,22 @@ for (const file of ["saved/index.html", "compare/index.html", "404.html"])
   assert.ok(read(file).includes('content="noindex,follow"'), file);
 const designLibrary = read("design-library/index.html");
 for (const content of [
-  "웹 디자인 용어와 UI 모션 레퍼런스",
+  "웹 디자인 용어 600개 이상과 인터랙티브 디자인 자료",
   "AnimateIcons",
   "UIverse",
   "시각적 위계",
-  "웹사이트 화면 기획",
+  "3D 인터랙티브",
+  "스크롤 스토리텔링",
+  "웹 디자인 용어 600개 이상",
+  "제품 3D 히어로",
+  "스크롤 제품 출시 이야기",
 ])
   assert.ok(designLibrary.includes(content), `design-library: ${content}`);
+for (const url of glossaryUrls.slice(0, 12)) {
+  const detail = read(new URL(url).pathname.slice(1) + "index.html");
+  for (const heading of ["뜻", "언제 쓰나요?", "웹 화면에서 보는 예시"])
+    assert.ok(detail.includes(heading), `${url}: ${heading}`);
+}
 assert.ok(
   !fs.existsSync(path.join(root, "_redirects")),
   "Catch-all rewrite would hide 404 responses"
