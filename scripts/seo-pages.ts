@@ -194,13 +194,25 @@ export function vitePluginSeoPages(): Plugin {
         `<h1>패킨앱 브랜드 리소스</h1><section><h2>01 소개</h2><p>패킨앱은 웹서비스에 필요한 기능을 목적, 사용자 흐름, 구현 로직과 함께 살펴보도록 정리하는 프로젝트입니다. 현재 공개 사이트는 PackinWeb 이름으로 운영됩니다.</p></section><section><h2>02 심벌 로고</h2><p>정사각형 비율과 검정 바탕·흰색 심벌의 대비를 유지합니다. 최소 24 × 24px으로 표시하고 심벌 너비의 1/4 이상 여백을 둡니다. 아이콘이나 프로필처럼 이름을 쓸 공간이 좁을 때 사용합니다.</p><p><a href="/brand/packinapp-symbol.svg" download>심벌 SVG 다운로드</a></p></section><section><h2>03 글자 로고</h2><p>영문 표기 PackinApp과 Pretendard Bold 계열을 유지합니다. 표시 너비 96px 이상과 글자 높이 절반 이상의 여백을 확보하고 글자 간격을 임의로 바꾸지 않습니다.</p><p><a href="/brand/packinapp-wordmark.svg" download>글자 로고 SVG 다운로드</a></p></section><section><h2>04 심벌과 글자 로고</h2><p>심벌과 글자의 비율, 간격, 배치를 함께 유지하고 최소 너비 160px과 심벌 높이 절반 이상의 여백을 확보합니다. 좁은 공간에는 심벌을 사용합니다.</p><p><a href="/brand/packinapp-lockup.svg" download>조합 로고 SVG 다운로드</a></p></section><section><h2>05 OG 이미지</h2><p>원본은 PNG 1200 × 630px입니다. 1.91:1 비율을 유지하고 가장자리에서 60px 이상 안쪽에 제목과 심벌을 둡니다.</p><p><a href="/brand/packinapp-og.png" download>OG 이미지 PNG 다운로드</a> · <a href="/brand/packinapp-og.svg" download>편집 가능한 SVG 원본</a></p><img src="/brand/packinapp-og.png" alt="PackinApp 브랜드 리소스 OG 이미지" width="1200" height="630"/></section><p><a href="/brand-guide.md" download>전체 브랜드 기준 Markdown 다운로드</a></p>` +
           categoryLinks
       );
-      const designLibraryBody = `<h1>웹 디자인 용어와 UI 모션 레퍼런스</h1><p>웹 디자인 용어 예시, 애니메이션과 UI 컴포넌트 참고 자료, AI에 바로 붙여 넣을 수 있는 프롬프트를 한곳에서 살펴보세요.</p><section><h2>공식 웹 UI·애니메이션 자료</h2><ul>${designResources.map(resource => `<li><a href="${escapeHtml(resource.url)}">${escapeHtml(resource.name)}</a> — ${escapeHtml(resource.description)} <p>${escapeHtml(resource.note)}</p></li>`).join("")}</ul></section><section><h2>웹 디자인 기본 용어와 시각 예시</h2><dl>${designTerms.map(term => `<dt>${escapeHtml(term.term)}</dt><dd>${escapeHtml(term.description)} 예시: ${escapeHtml(term.sample)}.</dd>`).join("")}</dl></section><section><h2>복사 가능한 웹 디자인 AI 프롬프트</h2>${designPrompts.map(prompt => `<article><h3>${escapeHtml(prompt.title)}</h3><p>${escapeHtml(prompt.description)}</p><pre>${escapeHtml(prompt.text)}</pre></article>`).join("")}</section><p>원문 자료의 요금·라이선스와 사용 조건은 변경될 수 있으므로 원문을 확인한 뒤 적용하세요.</p>`;
+      const designLibraryBody = `<h1>웹 디자인 용어 600개 이상과 인터랙티브 디자인 자료</h1><p>3D 인터랙션, 스크롤 스토리텔링, UI 모션 자료를 공식 원문으로 연결하고, ${designTerms.length}개 웹 디자인 용어와 ${designPrompts.length}개 작업별 프롬프트를 찾아볼 수 있습니다.</p><section><h2>필요한 순간에 찾아보는 공식 자료</h2><ul>${designResources.map(resource => `<li><strong>${escapeHtml(resource.useWhen)}</strong> · <a href="${escapeHtml(resource.url)}">${escapeHtml(resource.name)} 공식 사이트 바로가기</a><p>${escapeHtml(resource.description)} ${escapeHtml(resource.note)}</p></li>`).join("")}</ul></section><section><h2>카테고리별 웹 디자인 용어</h2>${[...new Set(designTerms.map(term => term.category))].map(category => { const categoryTerms = designTerms.filter(term => term.category === category); return `<h3>${escapeHtml(category)}</h3><p>${categoryTerms.length}개 개별 설명 페이지</p><ul>${categoryTerms.slice(0, 4).map(term => `<li>${link(`/design-library/terms/${term.id}/`, term.term)} — ${escapeHtml(term.description)}</li>`).join("")}</ul>`; }).join("")}</section><section><h2>3D·스토리텔링 및 웹 디자인 프롬프트</h2>${designPrompts.map(prompt => `<article><h3>${escapeHtml(prompt.category)} · ${escapeHtml(prompt.title)}</h3><p>${escapeHtml(prompt.description)}</p><pre>${escapeHtml(prompt.text)}</pre></article>`).join("")}</section><p>자료 사이트가 제공하는 원본 코드·이미지의 사용 조건은 제공자별로 확인하세요. 이 자료실은 원문으로 연결하고 자체 설명과 예시를 제공합니다.</p>`;
       emitPage(
         "/design-library/",
         "웹 디자인 용어·UI 모션 레퍼런스와 AI 프롬프트 — 패킨웹",
         "AnimateIcons, shadcn/ui, UIverse, 21st.dev 등 웹 UI·애니메이션 자료를 공식 출처와 함께 모았습니다. 웹 디자인 용어 예시와 복사 가능한 AI 프롬프트도 확인하세요.",
         designLibraryBody + categoryLinks
       );
+      for (const term of designTerms) {
+        const title = `${term.term} 뜻과 웹 디자인 예시 — 패킨웹`;
+        const description = `${term.term}(${term.english})의 의미, ${term.category}에서의 사용 맥락, 실제 화면 적용 예시를 알아보세요.`;
+        const relatedTerms = designTerms.filter(item => item.categoryId === term.categoryId && item.id !== term.id).slice(0, 5);
+        const body = `<nav aria-label="현재 위치">${link("/design-library/", "웹 디자인 자료실")} / ${escapeHtml(term.category)}</nav><h1>${escapeHtml(term.term)}</h1><p><strong>${escapeHtml(term.english)}</strong></p><section><h2>뜻</h2><p>${escapeHtml(term.description)}</p></section><section><h2>언제 쓰나요?</h2><p>${escapeHtml(term.whenToUse)}</p></section><section><h2>웹 화면에서 보는 예시</h2><p>실무에서는 다음처럼 화면과 사용자의 행동에 연결해 생각할 수 있습니다.</p><p><strong>예시:</strong> ${escapeHtml(term.example)}</p></section><section><h2>${escapeHtml(term.category)}에서 함께 볼 용어</h2><ul>${relatedTerms.map(item => `<li>${link(`/design-library/terms/${item.id}/`, item.term)}</li>`).join("")}</ul></section><p>${link("/design-library/", "용어 검색과 관련 자료 보기")}</p>`;
+        emitPage(
+          `/design-library/terms/${term.id}/`,
+          title,
+          description,
+          body
+        );
+      }
       for (const [route, title] of [
         ["saved", "내 컬렉션"],
         ["compare", "기능 비교"],

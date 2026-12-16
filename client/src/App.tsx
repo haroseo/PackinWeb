@@ -12,6 +12,7 @@ import Checklist from "@/pages/Checklist";
 import About from "@/pages/About";
 import BrandResources from "@/pages/BrandResources";
 import DesignLibrary from "@/pages/DesignLibrary";
+import DesignTermDetail from "@/pages/DesignTermDetail";
 import NotFound from "@/pages/NotFound";
 export default function App() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
                 <Route path="/about" component={About} />
                 <Route path="/brand-resources" component={BrandResources} />
                 <Route path="/design-library" component={DesignLibrary} />
+                <Route path="/design-library/terms/:id" component={DesignTermDetail} />
                 <Route component={NotFound} />
               </Switch>
             </Layout>
