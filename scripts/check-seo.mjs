@@ -25,7 +25,7 @@ features.push(...expandedGuides.map(guide => ({
   sources: [{ title: "reference", url: guide.source }],
 })));
 const categoryIds = new Set(features.map(feature => feature.category));
-assert.equal(urls.length, features.length + categoryIds.size + 4);
+assert.equal(urls.length, features.length + categoryIds.size + 5);
 assert.equal(new Set(urls).size, urls.length);
 for (const url of urls) {
   const pathname = new URL(url).pathname;
@@ -83,6 +83,15 @@ for (const feature of features) {
 }
 for (const file of ["saved/index.html", "compare/index.html", "404.html"])
   assert.ok(read(file).includes('content="noindex,follow"'), file);
+const designLibrary = read("design-library/index.html");
+for (const content of [
+  "웹 디자인 용어와 UI 모션 레퍼런스",
+  "AnimateIcons",
+  "UIverse",
+  "시각적 위계",
+  "웹사이트 화면 기획",
+])
+  assert.ok(designLibrary.includes(content), `design-library: ${content}`);
 assert.ok(
   !fs.existsSync(path.join(root, "_redirects")),
   "Catch-all rewrite would hide 404 responses"

@@ -10,6 +10,7 @@ import {
   SITE_ORIGIN,
 } from "../shared/seo";
 import { getCodeExample } from "../client/src/data/codeExamples";
+import { designPrompts, designResources, designTerms } from "../client/src/data/designLibrary";
 
 export const escapeHtml = (value: string) =>
   value.replace(
@@ -193,6 +194,13 @@ export function vitePluginSeoPages(): Plugin {
         `<h1>패킨앱 브랜드 리소스</h1><section><h2>01 소개</h2><p>패킨앱은 웹서비스에 필요한 기능을 목적, 사용자 흐름, 구현 로직과 함께 살펴보도록 정리하는 프로젝트입니다. 현재 공개 사이트는 PackinWeb 이름으로 운영됩니다.</p></section><section><h2>02 심벌 로고</h2><p>정사각형 비율과 검정 바탕·흰색 심벌의 대비를 유지합니다. 최소 24 × 24px으로 표시하고 심벌 너비의 1/4 이상 여백을 둡니다. 아이콘이나 프로필처럼 이름을 쓸 공간이 좁을 때 사용합니다.</p><p><a href="/brand/packinapp-symbol.svg" download>심벌 SVG 다운로드</a></p></section><section><h2>03 글자 로고</h2><p>영문 표기 PackinApp과 Pretendard Bold 계열을 유지합니다. 표시 너비 96px 이상과 글자 높이 절반 이상의 여백을 확보하고 글자 간격을 임의로 바꾸지 않습니다.</p><p><a href="/brand/packinapp-wordmark.svg" download>글자 로고 SVG 다운로드</a></p></section><section><h2>04 심벌과 글자 로고</h2><p>심벌과 글자의 비율, 간격, 배치를 함께 유지하고 최소 너비 160px과 심벌 높이 절반 이상의 여백을 확보합니다. 좁은 공간에는 심벌을 사용합니다.</p><p><a href="/brand/packinapp-lockup.svg" download>조합 로고 SVG 다운로드</a></p></section><section><h2>05 OG 이미지</h2><p>원본은 PNG 1200 × 630px입니다. 1.91:1 비율을 유지하고 가장자리에서 60px 이상 안쪽에 제목과 심벌을 둡니다.</p><p><a href="/brand/packinapp-og.png" download>OG 이미지 PNG 다운로드</a> · <a href="/brand/packinapp-og.svg" download>편집 가능한 SVG 원본</a></p><img src="/brand/packinapp-og.png" alt="PackinApp 브랜드 리소스 OG 이미지" width="1200" height="630"/></section><p><a href="/brand-guide.md" download>전체 브랜드 기준 Markdown 다운로드</a></p>` +
           categoryLinks
       );
+      const designLibraryBody = `<h1>웹 디자인 용어와 UI 모션 레퍼런스</h1><p>웹 디자인 용어 예시, 애니메이션과 UI 컴포넌트 참고 자료, AI에 바로 붙여 넣을 수 있는 프롬프트를 한곳에서 살펴보세요.</p><section><h2>공식 웹 UI·애니메이션 자료</h2><ul>${designResources.map(resource => `<li><a href="${escapeHtml(resource.url)}">${escapeHtml(resource.name)}</a> — ${escapeHtml(resource.description)} <p>${escapeHtml(resource.note)}</p></li>`).join("")}</ul></section><section><h2>웹 디자인 기본 용어와 시각 예시</h2><dl>${designTerms.map(term => `<dt>${escapeHtml(term.term)}</dt><dd>${escapeHtml(term.description)} 예시: ${escapeHtml(term.sample)}.</dd>`).join("")}</dl></section><section><h2>복사 가능한 웹 디자인 AI 프롬프트</h2>${designPrompts.map(prompt => `<article><h3>${escapeHtml(prompt.title)}</h3><p>${escapeHtml(prompt.description)}</p><pre>${escapeHtml(prompt.text)}</pre></article>`).join("")}</section><p>원문 자료의 요금·라이선스와 사용 조건은 변경될 수 있으므로 원문을 확인한 뒤 적용하세요.</p>`;
+      emitPage(
+        "/design-library/",
+        "웹 디자인 용어·UI 모션 레퍼런스와 AI 프롬프트 — 패킨웹",
+        "AnimateIcons, shadcn/ui, UIverse, 21st.dev 등 웹 UI·애니메이션 자료를 공식 출처와 함께 모았습니다. 웹 디자인 용어 예시와 복사 가능한 AI 프롬프트도 확인하세요.",
+        designLibraryBody + categoryLinks
+      );
       for (const [route, title] of [
         ["saved", "내 컬렉션"],
         ["compare", "기능 비교"],
@@ -220,7 +228,7 @@ export function vitePluginSeoPages(): Plugin {
       this.emitFile({
         type: "asset",
         fileName: "llms.txt",
-        source: `# PackinWeb · 패킨웹 · 패킨앱\n\n> 웹사이트 기능을 설명하는 한국어 기획·구현 레퍼런스. 학습 자료이며 최신 공식 문서를 대체하지 않습니다.\n\n## 카테고리\n${categories.map(c => `- [${c.label}](${canonicalUrl(`/categories/${c.id}`)}): ${c.description}`).join("\n")}\n\n## 기능 가이드\n${features.map(f => `- [${f.title}](${canonicalUrl(`/features/${f.id}`)}): ${f.description}`).join("\n")}\n\n## 사이트\n- [소개](${canonicalUrl("/about")})\n- [서비스 체크리스트](${canonicalUrl("/checklist")})\n- [패킨앱 브랜드 리소스](${canonicalUrl("/brand-resources")})\n- [사이트맵](https://packinweb.pages.dev/sitemap.xml)\n`,
+        source: `# PackinWeb · 패킨웹 · 패킨앱\n\n> 웹사이트 기능을 설명하는 한국어 기획·구현 레퍼런스. 학습 자료이며 최신 공식 문서를 대체하지 않습니다.\n\n## 카테고리\n${categories.map(c => `- [${c.label}](${canonicalUrl(`/categories/${c.id}`)}): ${c.description}`).join("\n")}\n\n## 기능 가이드\n${features.map(f => `- [${f.title}](${canonicalUrl(`/features/${f.id}`)}): ${f.description}`).join("\n")}\n\n## 사이트\n- [소개](${canonicalUrl("/about")})\n- [서비스 체크리스트](${canonicalUrl("/checklist")})\n- [패킨앱 브랜드 리소스](${canonicalUrl("/brand-resources")})\n- [웹 디자인 자료실](${canonicalUrl("/design-library")})\n- [사이트맵](https://packinweb.pages.dev/sitemap.xml)\n`,
       });
     },
   };
