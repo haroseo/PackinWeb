@@ -11,6 +11,7 @@ import {
   X,
   Layers,
   BookOpen,
+  PanelsTopLeft,
   LogIn,
   LogOut,
 } from "lucide-react";
@@ -166,6 +167,13 @@ export default function Layout({ children }: { children: ReactNode }) {
             <CheckCheck size={18} />
             <span>서비스 체크리스트</span>
           </Link>
+          <Link
+            className={`nav-item ${location === "/design-library" ? "active" : ""}`}
+            href="/design-library/"
+          >
+            <PanelsTopLeft size={18} />
+            <span>웹 디자인 자료실</span>
+          </Link>
         </nav>
         <div className="nav-section-label">카테고리</div>
         <nav className="category-nav">
@@ -237,6 +245,8 @@ export default function Layout({ children }: { children: ReactNode }) {
                       ? "패킨웹 소개"
                       : location === "/brand-resources"
                         ? "패킨앱 브랜드 리소스"
+                      : location === "/design-library"
+                        ? "웹 디자인 자료실"
                       : location.startsWith("/features/")
                         ? "기능 가이드"
                         : "둘러보기"}
@@ -300,6 +310,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               <Link href="/saved/">내 컬렉션</Link>
               <Link href="/compare/">기능 비교</Link>
               <Link href="/checklist/">서비스 체크리스트</Link>
+              <Link href="/design-library/">웹 디자인 자료실</Link>
               <Link href="/brand-resources/">패킨앱 브랜드 리소스</Link>
               <Link href="/about/">패킨웹 소개</Link>
             </nav>
